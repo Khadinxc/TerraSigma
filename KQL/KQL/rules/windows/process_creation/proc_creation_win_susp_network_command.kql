@@ -10,4 +10,4 @@
 //   - Administrator, hotline ask to user
 
 DeviceProcessEvents
-| where ProcessCommandLine matches regex "ipconfig\\s+/all" or ProcessCommandLine matches regex "netsh\\s+interface show interface" or ProcessCommandLine matches regex "arp\\s+-a" or ProcessCommandLine matches regex "nbtstat\\s+-n" or ProcessCommandLine matches regex "net\\s+config" or ProcessCommandLine matches regex "route\\s+print"
+| where ProcessCommandLine matches regex "(?i)ipconfig\\s+/all" or ProcessCommandLine matches regex "(?i)netsh\\s+interface show interface" or ProcessCommandLine matches regex "(?i)arp\\s+-a" or ProcessCommandLine matches regex "(?i)nbtstat\\s+-n" or ProcessCommandLine matches regex "(?i)net\\s+config" or ProcessCommandLine matches regex "(?i)route\\s+print"

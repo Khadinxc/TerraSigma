@@ -8,4 +8,4 @@
 // Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_renamed_vmnat.yml
 
 DeviceProcessEvents
-| where ProcessVersionInfoOriginalFileName =~ "vmnat.exe" and (not(FolderPath endswith "vmnat.exe"))
+| where ProcessVersionInfoOriginalFileName =~ "vmnat.exe" and (not(FolderPath endswith "\\vmnat.exe"))

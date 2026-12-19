@@ -2,7 +2,7 @@
 // Author: frack113
 // Date: 2021-12-10
 // Level: medium
-// Description: Detects usage of namp/zenmap. Adversaries may attempt to get a listing of services running on remote hosts, including those that may be vulnerable to remote software exploitation
+// Description: Detects usage of nmap/zenmap. Adversaries may attempt to get a listing of services running on remote hosts, including those that may be vulnerable to remote software exploitation
 // MITRE Tactic: Discovery
 // Tags: attack.discovery, attack.t1046
 // Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_pua_nmap_zenmap.yml
@@ -10,4 +10,4 @@
 //   - Legitimate administrator activity
 
 DeviceProcessEvents
-| where (FolderPath endswith "\\nmap.exe" or FolderPath endswith "\\zennmap.exe") or (ProcessVersionInfoOriginalFileName in~ ("nmap.exe", "zennmap.exe"))
+| where (FolderPath endswith "\\nmap.exe" or FolderPath endswith "\\zenmap.exe") or (ProcessVersionInfoOriginalFileName in~ ("nmap.exe", "zenmap.exe"))
