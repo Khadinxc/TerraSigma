@@ -2,10 +2,10 @@
 // Author: frack113
 // Date: 2022-01-05
 // Level: high
-// Description: Bypasses User Account Control using Event Viewer and a relevant Windows Registry modification
+// Description: Detects registry modifications to the mscfile shell open command key, which can be abused to bypass UAC by hijacking the Event Viewer (eventvwr.exe) registry lookup.
 // MITRE Tactic: Privilege Escalation
 // Tags: attack.privilege-escalation, attack.persistence, attack.t1547.010
 // Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.yml
 
 DeviceRegistryEvents
-| where RegistryKey endswith "_Classes\\mscfile\\shell\\open\\command\\(Default)" and (not(RegistryValueData startswith "%SystemRoot%\\system32\\mmc.exe \"%1\" %"))
+| where RegistryKey endswith "\\mscfile\\shell\\open\\command\\(Default)" and (not((RegistryValueData startswith "%SystemRoot%\\system32\\mmc.exe \"%1\" %" or RegistryValueData startswith "%%SystemRoot%%\\system32\\mmc.exe \"%%1\" %%")))

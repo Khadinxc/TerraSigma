@@ -1,13 +1,14 @@
-// Title: Suspect Svchost Activity
+// Title: Svchost Execution Without CLI Flags
 // Author: David Burkett, @signalblur
 // Date: 2019-12-28
 // Level: high
-// Description: It is extremely abnormal for svchost.exe to spawn without any CLI arguments and is normally observed when a malicious process spawns the process and injects code into the process memory space.
+// Description: Detects svchost.exe execution where the CommandLine contains no flags after the executable name.
+// Legitimate svchost instances always include service group flags (e.g. "-k NetworkService"), so a
+// CommandLine ending at the executable path is abnormal and may indicate a malicious process spawning
+// svchost for code injection or other malicious activity.
 // MITRE Tactic: Privilege Escalation
 // Tags: attack.privilege-escalation, attack.stealth, attack.t1055
 // Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml
-// False Positives:
-//   - Rpcnet.exe / rpcnetp.exe which is a lojack style software. https://www.blackhat.com/docs/us-14/materials/us-14-Kamlyuk-Kamluk-Computrace-Backdoor-Revisited.pdf
 
 DeviceProcessEvents
-| where (ProcessCommandLine endswith "svchost.exe" and FolderPath endswith "\\svchost.exe") and (not(((InitiatingProcessFolderPath endswith "\\rpcnet.exe" or InitiatingProcessFolderPath endswith "\\rpcnetp.exe") or isnull(ProcessCommandLine))))
+| where ((ProcessCommandLine endswith "svchost.exe" or ProcessCommandLine endswith "svchost.exe " or ProcessCommandLine endswith "svchost.exe\"" or ProcessCommandLine endswith "svchost.exe\" ") and FolderPath endswith "\\svchost.exe") and (not(((InitiatingProcessFolderPath endswith "\\MsMpEng.exe" and (InitiatingProcessFolderPath startswith "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\" or InitiatingProcessFolderPath startswith "C:\\Program Files\\Windows Defender\\" or InitiatingProcessFolderPath startswith "C:\\Program Files (x86)\\Windows Defender\\")) or ((InitiatingProcessFolderPath endswith "\\rpcnet.exe" or InitiatingProcessFolderPath endswith "\\rpcnetp.exe") and (InitiatingProcessFolderPath startswith "C:\\Windows\\System32\\" or InitiatingProcessFolderPath startswith "C:\\Windows\\SysWOW64\\")))))
